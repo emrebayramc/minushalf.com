@@ -2,7 +2,7 @@
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://minushalf.com"
-MAIL = "hello@emrebayram.app"
+MAIL = "admin@minushalf.com"
 
 def page(path, title, desc, body):
     home = "../" * (len(path.split("/")) if path else 0) or "./"
