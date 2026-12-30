@@ -52,3 +52,11 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;paddi
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;padding:1.6rem 0 2.4rem}footer p{margin:.4rem 0}footer a{color:var(--muted);margin-right:.9rem}
 @media (max-width:760px){section{padding-top:3.2rem}.hero{padding:2.2rem 0}.core .cells{grid-template-columns:1fr 1fr}.layer.split,.grid,.products,.bio{grid-template-columns:1fr}.facts{grid-template-columns:1fr;gap:.9rem}dl.specs{grid-template-columns:1fr;gap:.2rem}dl.specs dd{margin-bottom:.7rem}.skills li{grid-template-columns:1fr}.stack{padding:1rem}header .wrap{flex-wrap:wrap;gap:.8rem 1rem}nav a:first-child{margin-left:0}}
 @media (max-width:420px){.core .cells{grid-template-columns:1fr}nav a{margin-left:1rem}}
+.wrap.narrow{max-width:46rem;padding-top:3rem}.narrow .kicker{color:var(--muted)}.narrow .kicker img{border-radius:22%}
+.narrow h1{font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.15;margin:.5rem 0 1.1rem}.narrow h2{font-size:1.5rem;margin:2.8rem 0 .7rem}
+.narrow .lede{font-size:1.18rem;color:var(--soft)}.narrow .status{font-size:.95rem;border-left:3px solid var(--accent);padding-left:.8rem;color:var(--soft)}
+.narrow dl.specs{grid-template-columns:7.5rem 1fr;gap:.9rem 1.2rem}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2rem 0 0}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}.shots figcaption{font-size:.85rem;color:var(--muted);margin-top:.45rem}
+.plans{display:grid;grid-template-columns:1fr 1.25fr;gap:1rem;margin:1.2rem 0}.plan{border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem}.plan.main{border:2px solid var(--night)}.plan h3{margin:0;font-size:1rem}
+.price{font-size:1.8rem;font-weight:650;line-height:1.2;margin:.3rem 0 .1rem}.price span{font-size:1rem;font-weight:400;color:var(--muted)}.alt{margin:0 0 .4rem;color:var(--muted);font-size:.92rem}.plan ul{margin:.6rem 0 0;font-size:.95rem}
+@media (max-width:640px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.shots figure{flex:none;width:12.5rem;scroll-snap-align:start}.plans,.narrow dl.specs{grid-template-columns:1fr}.narrow dl.specs{gap:.2rem}}
