@@ -134,8 +134,8 @@ page("", "Minus Half · AI software that keeps track of long work",
 
 <section><div class="wrap">
 <h2 id="company">Company</h2>
-<div class="bio"><img src="assets/emre.webp" width="160" height="160" alt="Emre Bayram"><div><h3>Emre Bayram, founder</h3><p>Emre designs, builds and runs Minus Half's products from Ankara, Türkiye. He has written software since 2004, starting with defense systems at Aselsan and Havelsan, where he led a team of ten on mission-planning software. He was a tech lead at Facebook in London from 2017 to 2020, on Ads and Audience Network, then a Distinguished Engineer in the Toptal network and Head of Engineering Europe at Trust Lab. He is also CTO and AI architect at AppNava.</p>
-<p>Contact: <a href="mailto:{MAIL}">{MAIL}</a></p></div></div>
+<div class="bio"><h3>Emre Bayram, founder</h3><p>Emre designs, builds and runs Minus Half's products from Ankara, Türkiye. He has written software since 2004, starting with defense systems at Aselsan and Havelsan, where he led a team of ten on mission-planning software. He was a tech lead at Facebook in London from 2017 to 2020, on Ads and Audience Network, then a Distinguished Engineer in the Toptal network and Head of Engineering Europe at Trust Lab. He is also CTO and AI architect at AppNava.</p>
+<p>Contact: <a href="mailto:{MAIL}">{MAIL}</a></p></div>
 </div></section>
 """)
 
