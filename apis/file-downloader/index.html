@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk File Downloader API: all PDFs from a page or list · Minus Half</title>
+<meta name="description" content="Download files from a list of links, or every PDF, image or spreadsheet linked on a web page. Finds duplicates. $0.30 per 1,000 files, failed links free.">
+<link rel="canonical" href="https://minushalf.com/apis/file-downloader/">
+<meta property="og:title" content="Bulk File Downloader API: all PDFs from a page or list · Minus Half">
+<meta property="og:description" content="Download files from a list of links, or every PDF, image or spreadsheet linked on a web page. Finds duplicates. $0.30 per 1,000 files, failed links free.">
+<meta property="og:url" content="https://minushalf.com/apis/file-downloader/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minus Half">
+<meta property="og:image" content="https://minushalf.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../../"><img src="../../assets/mark.svg" alt="" width="32" height="32">Minus Half</a>
+<nav><a href="../../tars/">TARS</a><a href="../../apis/">APIs</a><a href="../../#products">Products</a><a href="../../#roadmap">Roadmap</a><a href="../../#company">Company</a></nav></div></header>
+<main>
+<div class="wrap narrow">
+<p class="kicker"><a href="../">APIs</a></p>
+<h1>Bulk File Downloader API</h1>
+<p class="lede">Point it at a page to save every file linked there, or give it your own list of links.</p>
+<p class="price">$0.30 <span>per 1,000 files</span></p>
+<p><a class="button" href="https://apify.com/emrebayram/bulk-file-downloader">Open it on Apify</a></p>
+<h2>Collect files from a page</h2>
+<p>This saves the first three PDFs linked on the IRS forms page:</p>
+<pre><code>curl -X POST \
+  "https://api.apify.com/v2/acts/emrebayram~bulk-file-downloader/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "pageUrls": ["https://www.irs.gov/forms-instructions-and-publications"],
+  "fileTypes": ["pdf"],
+  "maxFiles": 3
+}'</code></pre>
+<p>One row for each file, with its own download link:</p>
+<pre><code>{
+  "url": "https://www.irs.gov/pub/irs-pdf/p1.pdf",
+  "status": "ok",
+  "fileUrl": "https://api.apify.com/v2/key-value-stores/…",
+  "fileName": "p1-20f07102.pdf",
+  "contentType": "application/pdf",
+  "bytes": 324302,
+  "sha256": "b76c98a904265a8a25b0fd1a6cfebfe03dd29c1da4c661f2808515ae01c440ac",
+  "duplicateOf": null,
+  "foundOn": "https://www.irs.gov/forms-instructions-and-publications"
+}</code></pre>
+<p>Change <code>fileTypes</code> for other files, such as <code>xlsx</code>, <code>csv</code> or <code>jpg</code>. It reads the pages you list and doesn't follow links to the rest of the website.</p>
+<h2>Download a list of links</h2>
+<pre><code>{
+  "urls": ["https://bitcoin.org/bitcoin.pdf"]
+}</code></pre>
+<h2>Two problems it catches</h2>
+<h3>A web page that pretends to be a file</h3>
+<p>Many sites answer a dead PDF link with a normal page saying "not found". A simple script saves that page as a broken PDF. Here it is reported as an error, and it's free.</p>
+<h3>The same file under two names</h3>
+<p>Each file gets a SHA-256 fingerprint. If its content matches an earlier file in the run, <code>duplicateOf</code> says which one.</p>
+<h2>Limits</h2>
+<ul class="plain">
+<li>Up to 10,000 files in a run, and up to 100 MB for each. The default is 50 MB.</li>
+<li>Files that appear only after a page's scripts run are not found.</li>
+<li>There is no single ZIP download. Each file has its own link.</li>
+<li>Apify deletes saved files after a while, depending on your plan. Copy the ones you want to keep.</li>
+</ul>
+<h2>How calling it works</h2>
+<p>The API runs on Apify, which handles accounts, keys and billing. Create a free Apify account, copy your API token from its settings, and use it in the example above. The address in the example waits up to five minutes and returns the results directly. For longer jobs, start a run and collect the results when it finishes, as described in <a href="https://docs.apify.com/api/v2">Apify's API reference</a>. Apify also adds a start fee of $0.00005 or a little more per run, depending on the memory you choose.</p>
+<h2>Other APIs</h2>
+<ul class="plain"><li><a href="../job-postings/">Job Postings API</a></li><li><a href="../tech-stack/">Tech Stack API</a></li><li><a href="../http-requests/">Bulk HTTP Request API</a></li><li><a href="../pdf-to-text/">PDF to Text API</a></li></ul>
+</div>
+</main>
+<footer><div class="wrap">
+<p><b>Minus Half</b> · AI software products · Ankara, Türkiye</p>
+<p><a href="mailto:admin@minushalf.com">admin@minushalf.com</a> <a href="https://github.com/emrebayramc/tars">GitHub</a> <a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
+<p><a href="../../apis/">APIs</a> <a href="../../support/">Support</a> <a href="../../lora/">Lora</a> <a href="../../lora/privacy/">Lora privacy</a> <a href="../../lora/terms/">Lora terms</a></p>
+<p class="small">© 2026 Emre Bayram</p>
+</div></footer>
+</body>
+</html>

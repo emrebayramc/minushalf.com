@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk HTTP Request API: send batch API calls from a list · Minus Half</title>
+<meta name="description" content="Send hundreds of HTTP requests from one list and get status, headers and parsed JSON in a table. Blocks and failures are free. $0.15 per 1,000 answers.">
+<link rel="canonical" href="https://minushalf.com/apis/http-requests/">
+<meta property="og:title" content="Bulk HTTP Request API: send batch API calls from a list · Minus Half">
+<meta property="og:description" content="Send hundreds of HTTP requests from one list and get status, headers and parsed JSON in a table. Blocks and failures are free. $0.15 per 1,000 answers.">
+<meta property="og:url" content="https://minushalf.com/apis/http-requests/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minus Half">
+<meta property="og:image" content="https://minushalf.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../../"><img src="../../assets/mark.svg" alt="" width="32" height="32">Minus Half</a>
+<nav><a href="../../tars/">TARS</a><a href="../../apis/">APIs</a><a href="../../#products">Products</a><a href="../../#roadmap">Roadmap</a><a href="../../#company">Company</a></nav></div></header>
+<main>
+<div class="wrap narrow">
+<p class="kicker"><a href="../">APIs</a></p>
+<h1>Bulk HTTP Request API</h1>
+<p class="lede">Call an API once for every row in your list, without writing and hosting a script to do it.</p>
+<p class="price">$0.15 <span>per 1,000 answers</span></p>
+<p><a class="button" href="https://apify.com/emrebayram/http-request-runner">Open it on Apify</a></p>
+<h2>Example</h2>
+<p>Two simple requests, with one header added to both:</p>
+<pre><code>curl -X POST \
+  "https://api.apify.com/v2/acts/emrebayram~http-request-runner/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "urls": ["https://api.github.com/repos/apify/crawlee", "https://api.github.com/repos/nodejs/node"],
+  "headers": {
+    "Accept": "application/vnd.github+json"
+  }
+}'</code></pre>
+<p>Each answer is one row. The first one, shortened:</p>
+<pre><code>{
+  "index": 0,
+  "url": "https://api.github.com/repos/apify/crawlee",
+  "method": "GET",
+  "status": "ok",
+  "statusCode": 200,
+  "contentType": "application/json; charset=utf-8",
+  "json": {
+    "full_name": "apify/crawlee",
+    "language": "TypeScript",
+    "stargazers_count": 26899
+  },
+  "bytes": 6655,
+  "ms": 249
+}</code></pre>
+<h2>POST, PUT, PATCH and DELETE</h2>
+<p>Use <code>requests</code> instead of <code>urls</code>. Each one has its own method, headers and body. Add a <code>label</code>, such as your customer number, to match each answer to your own records.</p>
+<pre><code>{
+  "requests": [
+    {
+      "url": "https://httpbin.org/post",
+      "method": "POST",
+      "label": "customer-17",
+      "body": {
+        "plan": "pro"
+      }
+    }
+  ]
+}</code></pre>
+<p>These are sent once and never repeated automatically, because repeating a POST could create something twice. If the whole run is restarted by Apify, a request that was still waiting for its answer can be sent again.</p>
+<h2>What is charged</h2>
+<div class="table"><table>
+<tr><th>Answer</th><th>Charged?</th></tr>
+<tr><td>Success, and other answers such as 404</td><td>Yes</td></tr>
+<tr><td>403 (refused) and 429 (too many requests)</td><td>No</td></tr>
+<tr><td>500 and above (server error)</td><td>No</td></tr>
+<tr><td>No answer, or it took too long</td><td>No</td></tr>
+</table></div>
+<h2>Sending an API key</h2>
+<p>Put it in <code>headers</code>. Those are stored encrypted, and they are not passed on if an address redirects to another site. Headers inside a single request are stored as normal input, so don't put keys there.</p>
+<h2>Limits</h2>
+<ul class="plain">
+<li>At most 10 requests at a time go to one website. The default is 5.</li>
+<li>Answers are cut at 5 MB.</li>
+<li>Addresses on private networks are refused.</li>
+</ul>
+<h2>How calling it works</h2>
+<p>The API runs on Apify, which handles accounts, keys and billing. Create a free Apify account, copy your API token from its settings, and use it in the example above. The address in the example waits up to five minutes and returns the results directly. For longer jobs, start a run and collect the results when it finishes, as described in <a href="https://docs.apify.com/api/v2">Apify's API reference</a>. Apify also adds a start fee of $0.00005 or a little more per run, depending on the memory you choose.</p>
+<h2>Other APIs</h2>
+<ul class="plain"><li><a href="../job-postings/">Job Postings API</a></li><li><a href="../tech-stack/">Tech Stack API</a></li><li><a href="../file-downloader/">Bulk File Downloader API</a></li><li><a href="../pdf-to-text/">PDF to Text API</a></li></ul>
+</div>
+</main>
+<footer><div class="wrap">
+<p><b>Minus Half</b> · AI software products · Ankara, Türkiye</p>
+<p><a href="mailto:admin@minushalf.com">admin@minushalf.com</a> <a href="https://github.com/emrebayramc/tars">GitHub</a> <a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
+<p><a href="../../apis/">APIs</a> <a href="../../support/">Support</a> <a href="../../lora/">Lora</a> <a href="../../lora/privacy/">Lora privacy</a> <a href="../../lora/terms/">Lora terms</a></p>
+<p class="small">© 2026 Emre Bayram</p>
+</div></footer>
+</body>
+</html>

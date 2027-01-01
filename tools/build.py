@@ -6,6 +6,8 @@ MAIL = "admin@minushalf.com"
 UPDATED = "December 13, 2026"
 DELETE_URL = "https://api.emrebayram.app/account/delete"
 
+PAGES = []
+
 def page(path, title, desc, body, og_image="og.png", narrow=False):
     home = "../" * (len(path.split("/")) if path else 0) or "./"
     url = f"{SITE}/{path + '/' if path else ''}"
@@ -32,14 +34,14 @@ def page(path, title, desc, body, og_image="og.png", narrow=False):
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="{home}"><img src="{home}assets/mark.svg" alt="" width="32" height="32">Minus Half</a>
-<nav><a href="{home}tars/">TARS</a><a href="{home}#products">Products</a><a href="{home}#roadmap">Roadmap</a><a href="{home}#company">Company</a></nav></div></header>
+<nav><a href="{home}tars/">TARS</a><a href="{home}apis/">APIs</a><a href="{home}#products">Products</a><a href="{home}#roadmap">Roadmap</a><a href="{home}#company">Company</a></nav></div></header>
 <main>
 {body.strip()}
 </main>
 <footer><div class="wrap">
 <p><b>Minus Half</b> · AI software products · Ankara, Türkiye</p>
 <p><a href="mailto:{MAIL}">{MAIL}</a> <a href="{GH}">GitHub</a> <a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
-<p><a href="{home}support/">Support</a> <a href="{home}lora/">Lora</a> <a href="{home}lora/privacy/">Lora privacy</a> <a href="{home}lora/terms/">Lora terms</a></p>
+<p><a href="{home}apis/">APIs</a> <a href="{home}support/">Support</a> <a href="{home}lora/">Lora</a> <a href="{home}lora/privacy/">Lora privacy</a> <a href="{home}lora/terms/">Lora terms</a></p>
 <p class="small">© 2026 Emre Bayram</p>
 </div></footer>
 </body>
@@ -48,6 +50,7 @@ def page(path, title, desc, body, og_image="og.png", narrow=False):
     out = ROOT / path / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
+    PAGES.append(url)
 
 GH = "https://github.com/emrebayramc/tars"
 DOCS = GH + "/blob/main/docs"
@@ -70,17 +73,17 @@ STACK = f"""<figure class="stack">
 </figure>"""
 
 page("", "Minus Half · AI software that keeps track of long work",
- "Minus Half builds AI software: TARS, an open-source coding agent for macOS, Windows and Linux, AI APIs for developers, and Lora, a family organizer.", f"""
+ "Minus Half builds AI software: TARS, an open-source coding agent for macOS, Windows and Linux, APIs for developers, and Lora, a family organizer.", f"""
 <section class="hero"><div class="wrap">
 <h1>AI software that keeps track of long work.</h1>
-<p class="lede">Minus Half builds TARS, an open-source coding agent that keeps the goal, the evidence and your approvals on record. AI APIs for developers are next.</p>
+<p class="lede">Minus Half builds TARS, an open-source coding agent that keeps the goal, the evidence and your approvals on record. It also runs <a href="apis/">APIs for developers</a>.</p>
 <p class="actions"><a class="button" href="{GH}/releases/latest">Download TARS</a> <a class="button ghost" href="tars/">How TARS works</a></p>
 <ul class="facts"><li><b>macOS, Windows, Linux</b>Desktop builds with the backend included</li><li><b>Your model, your key</b>OpenAI, Azure OpenAI, QwenCloud and more</li><li><b>MIT license</b>The whole TARS codebase is public</li></ul>
 </div></section>
 
 <section><div class="wrap">
 <h2 id="products">Products and business model</h2>
-<p class="intro">Minus Half develops and runs its own products. Planned revenue is subscriptions for hosted TARS and Lora, and paid access to the APIs.</p>
+<p class="intro">Minus Half develops and runs its own products. The APIs are paid by use. Subscriptions for hosted TARS and Lora are planned.</p>
 <div class="products">
 <div class="product lead">
 <h3><img class="mark" src="assets/tars-mark.webp" alt="" width="32" height="32"> TARS</h3>
@@ -90,9 +93,10 @@ page("", "Minus Half · AI software that keeps track of long work",
 <p><a href="tars/">About TARS →</a></p>
 </div>
 <div class="product">
-<h3>AI APIs</h3>
-<p>AI features that developers can call from their own software.</p>
-<dl><dt>Stage</dt><dd>Planned. Documentation and pricing will be published with the first API.</dd></dl>
+<h3>APIs</h3>
+<p>Five APIs for collecting public data and processing files: job postings, website tech stacks, bulk HTTP requests, file downloads and PDF to text.</p>
+<dl><dt>Stage</dt><dd>Live on Apify since December 2026.</dd><dt>Price</dt><dd>Pay per result, from $0.15 per 1,000.</dd></dl>
+<p><a href="apis/">See the APIs →</a></p>
 </div>
 <div class="product">
 <h3><img src="assets/lora-mark.svg" alt="" width="32" height="32"> Lora</h3>
@@ -122,7 +126,7 @@ page("", "Minus Half · AI software that keeps track of long work",
 <li><b>TARS</b><span>Publish which features each model provider supports, and test Anthropic models live in CI.</span></li>
 <li><b>TARS</b><span>Benchmark local models on latency, tool-call accuracy and cost, then recommend the ones that finish real coding tasks.</span></li>
 <li><b>TARS</b><span>Offer a paid hosted version alongside the open-source one.</span></li>
-<li><b>AI APIs</b><span>Release the first API with public documentation and pricing.</span></li>
+<li><b>APIs</b><span>Add more APIs, chosen by what people use and ask for.</span></li>
 <li><b>Lora</b><span>Release on Google Play and the App Store, and start subscriptions.</span></li>
 </ul>
 <p class="meta">Details for TARS are in the <a href="{DOCS}/ROADMAP.md">public roadmap</a>.</p>
@@ -438,4 +442,9 @@ page("lora/terms", "Lora terms of use",
 <p><a href="mailto:support@emrebayram.app">support@emrebayram.app</a></p>
 </div>
 """, narrow=True)
-print("built")
+import apis
+apis.build(page, MAIL, SITE)
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"<url><loc>{u}</loc></url>\n" for u in PAGES) + "</urlset>\n")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+print("built", len(PAGES), "pages")

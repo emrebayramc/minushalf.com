@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Postings API: search 1.5 million open jobs · Minus Half</title>
+<meta name="description" content="Search 1.5 million open jobs by title and place, or track new and closed jobs at companies on Greenhouse, Lever and Ashby. $0.50 per 1,000 jobs.">
+<link rel="canonical" href="https://minushalf.com/apis/job-postings/">
+<meta property="og:title" content="Job Postings API: search 1.5 million open jobs · Minus Half">
+<meta property="og:description" content="Search 1.5 million open jobs by title and place, or track new and closed jobs at companies on Greenhouse, Lever and Ashby. $0.50 per 1,000 jobs.">
+<meta property="og:url" content="https://minushalf.com/apis/job-postings/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minus Half">
+<meta property="og:image" content="https://minushalf.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../../"><img src="../../assets/mark.svg" alt="" width="32" height="32">Minus Half</a>
+<nav><a href="../../tars/">TARS</a><a href="../../apis/">APIs</a><a href="../../#products">Products</a><a href="../../#roadmap">Roadmap</a><a href="../../#company">Company</a></nav></div></header>
+<main>
+<div class="wrap narrow">
+<p class="kicker"><a href="../">APIs</a></p>
+<h1>Job Postings API</h1>
+<p class="lede">Find open jobs by title and place, or follow a list of companies and hear only about what changed.</p>
+<p class="price">$0.50 <span>per 1,000 jobs</span></p>
+<p><a class="button" href="https://apify.com/emrebayram/job-postings-api">Open it on Apify</a></p>
+<h2>Two ways to use it</h2>
+<h3>Search by title and place</h3>
+<p>Set <code>coverage</code> to <code>wide</code> to search a list of about 1.5 million open jobs from 25 hiring systems, including Greenhouse, Workable, Oracle, SAP SuccessFactors and UKG. Most searches finish in a few seconds.</p>
+<pre><code>curl -X POST \
+  "https://api.apify.com/v2/acts/emrebayram~job-postings-api/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "searchAllCompanies": true,
+  "coverage": "wide",
+  "titleKeywords": ["data analyst"],
+  "locations": ["Canada"],
+  "maxJobs": 5
+}'</code></pre>
+<p>One of the five jobs it returned on January 1, 2027, shortened:</p>
+<pre><code>{
+  "company": "MCAP",
+  "title": "Senior Data Analyst",
+  "locations": ["Toronto, Canada"],
+  "board": "csod:mcap",
+  "employmentType": "full-time",
+  "publishedAt": "2026-12-29T13:51:52Z",
+  "url": "https://mcap.csod.com/ux/ats/careersite/1/home/requisition/2257?c=mcap",
+  "checkedAt": "2027-01-01T11:00:35+00:00"
+}</code></pre>
+<h3>Follow companies</h3>
+<p>Give it company domains and set <code>mode</code> to <code>changes</code>. The first run returns every open job. Later runs return only jobs that were added, edited or closed. If a job board is down, its jobs are not reported as closed.</p>
+<pre><code>curl -X POST \
+  "https://api.apify.com/v2/acts/emrebayram~job-postings-api/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "companies": ["ramp.com", "linear.app"],
+  "mode": "changes",
+  "titleKeywords": ["engineer*"]
+}'</code></pre>
+<h2>Job list or live search?</h2>
+<div class="table"><table>
+<tr><th></th><th>Job list (<code>wide</code>)</th><th>Live search (<code>live</code>)</th></tr>
+<tr><td>Covers</td><td>About 1.5 million jobs, 25 systems</td><td>About 9,000 boards on Greenhouse, Lever and Ashby</td></tr>
+<tr><td>Freshness</td><td>Can be a few days old</td><td>Read when you ask</td></tr>
+<tr><td>Speed</td><td>Seconds</td><td>Up to five minutes</td></tr>
+<tr><td>Job descriptions</td><td>No</td><td>Yes, if you ask for them</td></tr>
+</table></div>
+<h2>When you don't need it</h2>
+<p>If you follow a handful of companies and know their boards, you can read the public feeds yourself for free: <a href="https://developers.greenhouse.io/job-board.html">Greenhouse</a>, <a href="https://github.com/lever/postings-api">Lever</a> and <a href="https://developers.ashbyhq.com/docs/public-job-posting-api">Ashby</a> all document one. This API helps when you don't know which board a company uses, want to search many at once, or need to know when a job closes.</p>
+<h2>Limits</h2>
+<ul class="plain">
+<li>Workday, SmartRecruiters, LinkedIn and Indeed are not covered.</li>
+<li>In the job list, about a quarter of jobs have no proper company name and 17% have no posting date. Those fields are left empty or show the board's short name.</li>
+<li>Remote-only searches return jobs clearly marked as remote, so they miss some.</li>
+<li>You can follow companies on Greenhouse, Lever and Ashby only.</li>
+</ul>
+<p>The job list is made from two open datasets, <a href="https://huggingface.co/datasets/edwarddgao/open-apply-jobs">Open-Apply Jobs</a> (MIT) and <a href="https://huggingface.co/datasets/scholarweave/Jobs-Dataset-v2">OpenJobData</a> (Apache 2.0).</p>
+<h2>How calling it works</h2>
+<p>The API runs on Apify, which handles accounts, keys and billing. Create a free Apify account, copy your API token from its settings, and use it in the example above. The address in the example waits up to five minutes and returns the results directly. For longer jobs, start a run and collect the results when it finishes, as described in <a href="https://docs.apify.com/api/v2">Apify's API reference</a>. Apify also adds a start fee of $0.00005 or a little more per run, depending on the memory you choose.</p>
+<h2>Other APIs</h2>
+<ul class="plain"><li><a href="../tech-stack/">Tech Stack API</a></li><li><a href="../http-requests/">Bulk HTTP Request API</a></li><li><a href="../file-downloader/">Bulk File Downloader API</a></li><li><a href="../pdf-to-text/">PDF to Text API</a></li></ul>
+</div>
+</main>
+<footer><div class="wrap">
+<p><b>Minus Half</b> · AI software products · Ankara, Türkiye</p>
+<p><a href="mailto:admin@minushalf.com">admin@minushalf.com</a> <a href="https://github.com/emrebayramc/tars">GitHub</a> <a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
+<p><a href="../../apis/">APIs</a> <a href="../../support/">Support</a> <a href="../../lora/">Lora</a> <a href="../../lora/privacy/">Lora privacy</a> <a href="../../lora/terms/">Lora terms</a></p>
+<p class="small">© 2026 Emre Bayram</p>
+</div></footer>
+</body>
+</html>

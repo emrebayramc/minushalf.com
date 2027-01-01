@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Stack API: check websites and track changes · Minus Half</title>
+<meta name="description" content="Check which tools a list of websites uses, including those inside Google Tag Manager and DNS records, and see what changed. $0.25 per 1,000 sites.">
+<link rel="canonical" href="https://minushalf.com/apis/tech-stack/">
+<meta property="og:title" content="Tech Stack API: check websites and track changes · Minus Half">
+<meta property="og:description" content="Check which tools a list of websites uses, including those inside Google Tag Manager and DNS records, and see what changed. $0.25 per 1,000 sites.">
+<meta property="og:url" content="https://minushalf.com/apis/tech-stack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minus Half">
+<meta property="og:image" content="https://minushalf.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../../"><img src="../../assets/mark.svg" alt="" width="32" height="32">Minus Half</a>
+<nav><a href="../../tars/">TARS</a><a href="../../apis/">APIs</a><a href="../../#products">Products</a><a href="../../#roadmap">Roadmap</a><a href="../../#company">Company</a></nav></div></header>
+<main>
+<div class="wrap narrow">
+<p class="kicker"><a href="../">APIs</a></p>
+<h1>Tech Stack API</h1>
+<p class="lede">Give it a list of websites. It tells you which tools each one uses and, from the second run on, what was added or dropped.</p>
+<p class="price">$0.25 <span>per 1,000 websites</span></p>
+<p><a class="button" href="https://apify.com/emrebayram/tech-stack-tracker">Open it on Apify</a></p>
+<h2>It looks beyond the page</h2>
+<p>Many of a company's tools don't show in its home page's code. We checked allbirds.com on January 1, 2027 and found 28:</p>
+<div class="table"><table>
+<tr><th>Where it was found</th><th>Tools</th><th>Examples</th></tr>
+<tr><td>Home page</td><td>11</td><td>Shopify, Vue.js, Triple Whale, Attentive</td></tr>
+<tr><td>Google Tag Manager</td><td>8</td><td>Meta Pixel, TikTok Pixel, Criteo, Yotpo</td></tr>
+<tr><td>DNS records</td><td>9</td><td>Microsoft 365, DocuSign, Miro, Rippling</td></tr>
+</table></div>
+<p>A DNS record usually means the company proved to that vendor that it owns the domain. It is a good sign of an account, but the record can stay after the account is closed.</p>
+<h2>Example</h2>
+<pre><code>curl -X POST \
+  "https://api.apify.com/v2/acts/emrebayram~tech-stack-tracker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "sites": ["allbirds.com"],
+  "trackerName": "my-list"
+}'</code></pre>
+<p>The answer, shortened to three of the 28 tools:</p>
+<pre><code>{
+  "site": "allbirds.com",
+  "status": "ok",
+  "firstCheck": true,
+  "changed": false,
+  "added": [],
+  "removed": [],
+  "technologies": [
+    { "name": "Shopify", "category": "Ecommerce", "foundIn": "page", "version": null },
+    { "name": "Meta Pixel", "category": "Advertising", "foundIn": "tag manager", "version": null },
+    { "name": "DocuSign", "category": "Business tool", "foundIn": "dns", "version": null }
+  ],
+  "checkedAt": "2027-01-01T12:49:03.561Z"
+}</code></pre>
+<h2>Tracking changes</h2>
+<p>Run the same list again with the same <code>trackerName</code>. Each site is compared with its last check, and differences appear under <code>added</code> and <code>removed</code>. When something looks different the site is read again, up to three times, so a tool that only loads now and then isn't reported as dropped. To hear about particular tools only, list them under <code>watch</code>.</p>
+<h2>Limits</h2>
+<ul class="plain">
+<li>It reads the home page, not the checkout or pages behind a login.</li>
+<li>It doesn't run the page's scripts, so tools loaded by other scripts can be missed unless they are in Tag Manager.</li>
+<li>It has rules for about 500 tools.</li>
+<li>In a test of 500 mostly tech and retail sites, about 13% could not be read. Those are free.</li>
+<li>Up to 1,000 websites in one run.</li>
+</ul>
+<h2>How calling it works</h2>
+<p>The API runs on Apify, which handles accounts, keys and billing. Create a free Apify account, copy your API token from its settings, and use it in the example above. The address in the example waits up to five minutes and returns the results directly. For longer jobs, start a run and collect the results when it finishes, as described in <a href="https://docs.apify.com/api/v2">Apify's API reference</a>. Apify also adds a start fee of $0.00005 or a little more per run, depending on the memory you choose.</p>
+<h2>Other APIs</h2>
+<ul class="plain"><li><a href="../job-postings/">Job Postings API</a></li><li><a href="../http-requests/">Bulk HTTP Request API</a></li><li><a href="../file-downloader/">Bulk File Downloader API</a></li><li><a href="../pdf-to-text/">PDF to Text API</a></li></ul>
+</div>
+</main>
+<footer><div class="wrap">
+<p><b>Minus Half</b> · AI software products · Ankara, Türkiye</p>
+<p><a href="mailto:admin@minushalf.com">admin@minushalf.com</a> <a href="https://github.com/emrebayramc/tars">GitHub</a> <a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
+<p><a href="../../apis/">APIs</a> <a href="../../support/">Support</a> <a href="../../lora/">Lora</a> <a href="../../lora/privacy/">Lora privacy</a> <a href="../../lora/terms/">Lora terms</a></p>
+<p class="small">© 2026 Emre Bayram</p>
+</div></footer>
+</body>
+</html>
