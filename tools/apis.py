@@ -98,7 +98,7 @@ def build(page, MAIL, SITE):
 """)
 
     api_page(page, "job-postings", "Job Postings API: search 1.5 million open jobs · Minus Half",
-     "Search 1.5 million open jobs by title and place, or track new and closed jobs at companies on Greenhouse, Lever and Ashby. $0.50 per 1,000 jobs.",
+     "Search 1.5 million open jobs, remote jobs by country and UK visa sponsor jobs, or track new and closed jobs at companies. $0.50 per 1,000 jobs.",
      "Find open jobs by title and place, or follow a list of companies and hear only about what changed.", f"""
 <h2>Two ways to use it</h2>
 <h3>Search by title and place</h3>
@@ -109,6 +109,17 @@ def build(page, MAIL, SITE):
 <h3>Follow companies</h3>
 <p>Give it company domains and set <code>mode</code> to <code>changes</code>. The first run returns every open job. Later runs return only jobs that were added, edited or closed. If a job board is down, its jobs are not reported as closed.</p>
 {call("job-postings", {"companies": ["ramp.com", "linear.app"], "mode": "changes", "titleKeywords": ["engineer*"]})}
+<h2>Remote, UK visa sponsor and Swedish jobs</h2>
+<h3>Remote jobs by country</h3>
+<p>Many remote jobs are only open to people in certain countries. Add <code>remoteFrom</code> with a country or region, such as <code>Germany</code>, <code>Europe</code> or <code>Worldwide</code>, to get the remote jobs someone there can take.</p>
+{call("job-postings", {"searchAllCompanies": True, "coverage": "wide", "titleKeywords": ["data engineer"], "remoteFrom": ["Germany"], "maxJobs": 5})}
+<p>One of the five jobs it returned on January 1, 2027, shortened. <code>remoteArea</code> shows where you can live:</p>
+{sample({"company": "Resend", "title": "Data Engineer", "locations": ["Europe"], "workplaceType": "remote", "remoteArea": {"scope": "region", "regions": ["Europe"], "countries": []}, "url": "https://jobs.ashbyhq.com/resend/36f64558-3043-40b0-b589-8a6a2d38f85e"})}
+<h3>UK jobs at licensed visa sponsors</h3>
+<p>Set <code>ukSponsorsOnly</code> to <code>true</code> to keep UK jobs at employers on the government's register for the Skilled Worker visa. Each job shows the register entry it was matched to, so you can check it. A licence doesn't mean that a particular job is sponsored, so ask the employer.</p>
+{call("job-postings", {"searchAllCompanies": True, "coverage": "wide", "titleKeywords": ["nurse*"], "ukSponsorsOnly": True, "maxJobs": 5})}
+<h3>Jobs in Sweden</h3>
+<p>Set <code>coverage</code> to <code>sweden</code> to search the ads at Sweden's public employment service, read when you ask. There were about 42,000 on January 1, 2027. You also get the application deadline and the employer's company number. Most titles are in Swedish, so search for <code>utvecklare</code> as well as <code>developer</code>.</p>
 <h2>Job list or live search?</h2>
 <div class="table"><table>
 <tr><th></th><th>Job list (<code>wide</code>)</th><th>Live search (<code>live</code>)</th></tr>
@@ -123,10 +134,12 @@ def build(page, MAIL, SITE):
 <ul class="plain">
 <li>Workday, SmartRecruiters, LinkedIn and Indeed are not covered.</li>
 <li>In the job list, about a quarter of jobs have no proper company name and 17% have no posting date. Those fields are left empty or show the board's short name.</li>
-<li>Remote-only searches return jobs clearly marked as remote, so they miss some.</li>
+<li>Remote searches return jobs clearly marked as remote, so they miss some. About 1 in 8 remote jobs don't say where you can live. Those are left out of <code>remoteFrom</code> unless you ask for them.</li>
+<li>Visa sponsors are matched by company name. Sponsors registered under a different name than their brand are missed.</li>
+<li>The remote filters don't work for the Swedish jobs, because that service doesn't mark remote jobs reliably.</li>
 <li>You can follow companies on Greenhouse, Lever and Ashby only.</li>
 </ul>
-<p>The job list is made from two open datasets, <a href="https://huggingface.co/datasets/edwarddgao/open-apply-jobs">Open-Apply Jobs</a> (MIT) and <a href="https://huggingface.co/datasets/scholarweave/Jobs-Dataset-v2">OpenJobData</a> (Apache 2.0).</p>
+<p>The job list is made from two open datasets, <a href="https://huggingface.co/datasets/edwarddgao/open-apply-jobs">Open-Apply Jobs</a> (MIT) and <a href="https://huggingface.co/datasets/scholarweave/Jobs-Dataset-v2">OpenJobData</a> (Apache 2.0). Visa sponsors come from the <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers">register of licensed sponsors</a>, which contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Swedish jobs are <a href="https://data.arbetsformedlingen.se/">open data from Arbetsförmedlingen</a>, Sweden's public employment service (CC0).</p>
 """)
 
     api_page(page, "tech-stack", "Tech Stack API: check websites and track changes · Minus Half",
