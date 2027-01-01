@@ -52,6 +52,15 @@ def page(path, title, desc, body, og_image="og.png", narrow=False):
 GH = "https://github.com/emrebayramc/tars"
 DOCS = GH + "/blob/main/docs"
 
+def shot(home, name, size, small, alt, caption):
+    """A screenshot of the TARS app, with a close-up of the same picture for phones."""
+    return f"""<figure class="screen"><picture><source media="(max-width:640px)" srcset="{home}assets/screens/{name}-small.webp" width="{small[0]}" height="{small[1]}"><img src="{home}assets/screens/{name}.webp" width="{size[0]}" height="{size[1]}" loading="lazy" alt="{alt}"></picture><figcaption>{caption}</figcaption></figure>"""
+
+WORKING = ("tars-working", (2000, 1250), (900, 835), "The TARS desktop app partway through a task: it has read four files, run the tests and edited invoice_kit/totals.py, and is running the tests again",
+ "Each step shows as it happens: the files it read, the edit, and the second test run.")
+CHANGES = ("tars-changes", (2000, 1250), (900, 816), "The finished task in TARS: a summary of both bugs and the passing tests, beside the three changed lines in totals.py",
+ "The exact lines that changed, ready to review before you commit.")
+
 STACK = f"""<figure class="stack">
 <div class="layer"><p class="layer-name">Interfaces</p><div class="cells"><span>Desktop app</span><span>Terminal</span><span>Slack</span><span>HTTP API</span></div></div>
 <div class="layer core"><p class="layer-name">Agent runtime</p><div class="cells"><span><b>Turn loop</b>Model, tools, evidence, repeat</span><span><b>Objective Tree</b>Goals, criteria and limits as typed records</span><span><b>Execution policy</b>Checks each tool call before it runs</span><span><b>Journal</b>Recovers work after a crash or restart</span></div></div>
@@ -77,6 +86,7 @@ page("", "Minus Half · AI software that keeps track of long work",
 <h3><img class="mark" src="assets/tars-mark.webp" alt="" width="32" height="32"> TARS</h3>
 <p>AI coding agent for software developers and teams. It reads the code, edits files, runs commands and opens pull requests in your own repository.</p>
 <dl><dt>Stage</dt><dd>Public since December 2026. Experimental, with frequent releases.</dd><dt>Price</dt><dd>Free and open source. You pay your model provider directly.</dd><dt>Planned</dt><dd>A paid hosted version, with no server or setup of your own. The open-source version stays free.</dd></dl>
+{shot("", *CHANGES)}
 <p><a href="tars/">About TARS →</a></p>
 </div>
 <div class="product">
@@ -174,6 +184,13 @@ page("tars", "TARS · Open-source AI coding agent",
 <p class="lede">Give TARS a task and it reads the code, edits files, runs commands and opens pull requests. You choose the AI model, and you can teach it how your team works.</p>
 <p class="actions"><a class="button" href="{GH}/releases/latest">Download the desktop app</a> <a class="button ghost" href="{GH}">Source on GitHub</a> <a href="{DOCS}/ARCHITECTURE.md">Architecture document</a></p>
 <p class="status"><b>Status, December 2026:</b> public and experimental, with frequent releases for macOS (Apple Silicon), Windows and Linux. Expect rough edges and breaking changes.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2 id="at-work">TARS at work</h2>
+<p class="intro">A real run of TARS 0.3.24 on a small sample project with two planted bugs. The request was one line: find out why two tests fail, and fix the code rather than the tests.</p>
+{shot("../", *WORKING)}
+{shot("../", *CHANGES)}
 </div></section>
 
 <section><div class="wrap">

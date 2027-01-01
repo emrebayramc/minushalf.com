@@ -30,6 +30,13 @@
 </div></section>
 
 <section><div class="wrap">
+<h2 id="at-work">TARS at work</h2>
+<p class="intro">A real run of TARS 0.3.24 on a small sample project with two planted bugs. The request was one line: find out why two tests fail, and fix the code rather than the tests.</p>
+<figure class="screen"><picture><source media="(max-width:640px)" srcset="../assets/screens/tars-working-small.webp" width="900" height="835"><img src="../assets/screens/tars-working.webp" width="2000" height="1250" loading="lazy" alt="The TARS desktop app partway through a task: it has read four files, run the tests and edited invoice_kit/totals.py, and is running the tests again"></picture><figcaption>Each step shows as it happens: the files it read, the edit, and the second test run.</figcaption></figure>
+<figure class="screen"><picture><source media="(max-width:640px)" srcset="../assets/screens/tars-changes-small.webp" width="900" height="816"><img src="../assets/screens/tars-changes.webp" width="2000" height="1250" loading="lazy" alt="The finished task in TARS: a summary of both bugs and the passing tests, beside the three changed lines in totals.py"></picture><figcaption>The exact lines that changed, ready to review before you commit.</figcaption></figure>
+</div></section>
+
+<section><div class="wrap">
 <h2 id="architecture">Architecture</h2>
 <p class="intro">One backend owns sessions, model calls and state. The apps are clients of it, so a dropped connection doesn't end a turn: the app reconnects and follows the same one.</p>
 <figure class="stack">
