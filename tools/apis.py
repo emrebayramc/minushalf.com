@@ -94,6 +94,7 @@ def build(page, MAIL, SITE):
 <p>Questions or a missing feature? Write to <a href="mailto:{MAIL}">{MAIL}</a>.</p>
 <h2 id="articles">From the data</h2>
 <p><a href="../articles/hiring-systems/">Which hiring systems do companies use? 1.56 million open jobs compared</a></p>
+<p><a href="../articles/platform-moves/">Where websites go when they leave WordPress, Wix or Shopify</a></p>
 </div></section>
 """)
 
@@ -247,6 +248,7 @@ def build(page, MAIL, SITE):
 <p>Need to find the PDFs first? The <a href="../file-downloader/">file downloader</a> collects every PDF linked on a page.</p>
 """)
     article(page, SITE)
+    moves_article(page, SITE)
 
 
 SAMPLES = json.loads((ROOT / "tools" / "samples.json").read_text())
@@ -327,5 +329,82 @@ def article(page, SITE):
 <h2>How we counted</h2>
 <p>The jobs come from two open datasets, <a href="https://huggingface.co/datasets/edwarddgao/open-apply-jobs">Open-Apply Jobs</a> (MIT license, December 31, 2026) and <a href="https://huggingface.co/datasets/scholarweave/Jobs-Dataset-v2">OpenJobData</a> (Apache 2.0, December 29, 2026). From the second one we kept only jobs seen in its last five days. We removed repeated links and repeated job numbers within a career site. On January 1, 2027 we opened 250 jobs from the list. Weighted by the size of each system, 89% were confirmed open, about 1% were gone, and the rest could not be checked automatically.</p>
 <p>The same list is behind our <a href="../../apis/job-postings/">Job Postings API</a>, where you can search it by title and place.</p>
+<script type="application/ld+json">{ld}</script>
+""", narrow=True)
+
+
+def moves_article(page, SITE):
+    d = json.loads((ROOT / "tools" / "platform-moves.json").read_text())
+    out = ROOT / "articles" / "platform-moves" / "platform-moves-2026-12.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["left", "moved_to", "websites_december_2026", "websites_november_2026"])
+        w.writerows(d["pairs"])
+    pair = {(a, b): (dec, nov) for a, b, dec, nov in d["pairs"]}
+    (moved, moved_nov), (coded, coded_nov) = d["moved"], d["code"]
+    rows = "\n".join(f"<tr><td>{a}</td><td>{known:,}</td><td>{nxt:,}</td><td>{astro:,}</td><td>{code / known:.0%}</td></tr>"
+        for a, used, known, code, nxt, astro, *_ in sorted(d["platforms"], key=lambda r: -r[2]))
+    versus = "\n".join(f"<tr><td>{a} → {b}</td><td>{pair[a, b][0]:,}</td><td>{pair[b, a][0]:,}</td><td>{pair[a, b][1]:,}</td><td>{pair[b, a][1]:,}</td></tr>"
+        for a, b in [("WordPress", "Shopify"), ("WooCommerce", "Shopify"), ("Wix", "WordPress"), ("WordPress", "Webflow"), ("Squarespace", "WordPress"), ("Magento", "Shopify"), ("PrestaShop", "Shopify"), ("BigCommerce", "Shopify"), ("Wix", "Squarespace")])
+    wp = next(r for r in d["platforms"] if r[0] == "WordPress")
+    woo, back = pair["WooCommerce", "Shopify"], pair["Shopify", "WooCommerce"]
+    title = "Where websites go when they leave WordPress, Wix or Shopify"
+    desc = f"We compared 11.1 million websites month by month. Of {moved:,} that left a big platform for a known new one, most moved to Next.js or Astro."
+    url = f"{SITE}/articles/platform-moves/"
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "datePublished": "2027-01-02", "url": url,
+        "author": {"@type": "Person", "name": "Emre Bayram", "url": "https://www.linkedin.com/in/emre-bayram-4a169932/"}, "publisher": {"@type": "Organization", "name": "Minus Half", "url": SITE}})
+    page("articles/platform-moves", title, desc, f"""
+<p class="kicker"><a href="../../apis/#articles">From the data</a></p>
+<h1>{title}</h1>
+<p class="meta">By Emre Bayram · January 2027</p>
+<p class="lede">We compared public data on 11.1 million websites from October to December 2026, looking for sites that dropped a website platform and started using something else in December. We could name the new home of {moved:,} of them.</p>
+<ul class="plain">
+<li><b>Most moved to code.</b> {coded:,} of the {moved:,} now use Next.js or Astro, two tools developers use to build websites in code. That is about seven in ten after allowing for errors. November looked the same: {coded_nov:,} of {moved_nov:,}.</li>
+<li><b>Few went the other way.</b> In December, 420 sites left Next.js or Astro for one of the ten platforms we followed.</li>
+<li><b>More stores move to Shopify than away from it.</b> {woo[0]} stores went from WooCommerce to Shopify, and {back[0]} from Shopify to WooCommerce.</li>
+</ul>
+<p>The counts on this page are raw, and some are wrong. We visited 505 of these sites ourselves, and 89% had moved as the data said.</p>
+
+<h2>Most moves we could name were to code</h2>
+<p>The table covers sites that dropped a platform in December and started using another platform, Next.js or Astro in the same month.</p>
+<div class="table"><table>
+<tr><th>Left</th><th>Sites with a known new home</th><th>To Next.js</th><th>To Astro</th><th>Share to either</th></tr>
+{rows}
+</table></div>
+<p>A store that left WooCommerce and WordPress together is counted in both rows. Going from WooCommerce to plain WordPress is not counted as a move, because WooCommerce runs on WordPress.</p>
+<p>About one in five of the sites we checked that went from WordPress to Next.js or Astro still showed signs of WordPress. Some companies keep it for writing and put a new front on top, so not all of them have really left.</p>
+<p>We can't see why sites move. AI tools have made writing code cheaper, which may be part of it, but this data can't show that.</p>
+
+<h2>WordPress isn't emptying out</h2>
+<p>The {wp[2]:,} WordPress sites with a known new home are about {wp[2] / wp[1]:.1%} of the {wp[1] / 1e6:.1f} million WordPress sites we compared. It has the most departures mainly because it has by far the most sites.</p>
+<p>Size matters in the other direction too. Just under 600,000 of the sites we compared used Next.js or Astro, and the 420 that left them for a platform are 0.07% of those. The {coded:,} that went from a platform to code are about 0.2% of the sites on those platforms. So the flow to code is about three times as strong, not 20 times as the raw counts suggest.</p>
+
+<h2>Platform against platform</h2>
+<p>Each row shows moves in the direction of the arrow, and back. A store that ran WooCommerce on WordPress can be in both of the first two rows.</p>
+<div class="table"><table>
+<tr><th>Move</th><th>December</th><th>Back</th><th>November</th><th>Back</th></tr>
+{versus}
+</table></div>
+<ul class="plain">
+<li><b>WooCommerce to Shopify</b> is the clearest pattern: more than four to one in both months. All 48 stores we checked that way had moved, and 39 of 44 the other way.</li>
+<li><b>WordPress gains from Wix</b> in both months, and loses to Webflow in both.</li>
+<li><b>WordPress and Squarespace</b> have no clear winner. December favoured WordPress, and November was nearly even.</li>
+</ul>
+<p>Some of these counts are small, so a difference of a few dozen sites means little.</p>
+<p><a href="platform-moves-2026-12.csv" download>Download every move as CSV</a>. You can use it freely with a link to this page.</p>
+
+<h2>What these numbers don't show</h2>
+<ul class="plain">
+<li><b>Most departures have no known destination.</b> In December, about 48,000 sites stopped showing WordPress, and we could name the new home of one in five. The rest may use something we didn't follow, hide what they use, or have been missed by the detection. We left them out.</li>
+<li><b>We followed ten platforms and two code tools.</b> Sites that moved to anything else, such as Framer or plain HTML, are not in the totals. Another choice of tools would give another share.</li>
+<li><b>Closed sites aren't counted.</b> A site had to be read in all three months.</li>
+<li><b>Two months isn't a trend.</b> November and December agree, but we haven't looked further back.</li>
+</ul>
+
+<h2>How we counted</h2>
+<p>The data comes from the <a href="https://httparchive.org">HTTP Archive</a>, which opens millions of popular websites every month and records the technologies it detects. We used its mobile visits. A site counts as having left a platform if the platform was seen in October and November, and was missing from both its home page and one inner page in December. The new tool had to be seen in December and in none of the four months before. November was counted the same way, one month earlier.</p>
+<p>On January 2, 2027 we visited a random sample of sites from ten common moves, and could read 505 of them. In 450, the old platform was gone and the new one was there. The result ranged from 79% for WordPress to Next.js or Astro up to 100% for WooCommerce to Shopify. Moves outside those ten were not checked. For the seven in ten estimate, we assumed they are wrong about as often.</p>
+<p>To follow your own list of websites, our <a href="../../apis/tech-stack/">Tech Stack API</a> shows what each one uses and what changed since your last check.</p>
 <script type="application/ld+json">{ld}</script>
 """, narrow=True)
